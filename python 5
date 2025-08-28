@@ -1,0 +1,163 @@
+class Superhero:
+    """Base class for all superheroes"""
+    
+    def __init__(self, name, secret_identity, powers, strength_level, catchphrase):
+        self.name = name
+        self.secret_identity = secret_identity
+        self.powers = powers if isinstance(powers, list) else [powers]
+        self.strength_level = max(1, min(10, strength_level))  # Scale 1-10
+        self.catchphrase = catchphrase
+        self.energy = 100
+    
+    def use_power(self, power_index=0):
+        """Use a specific power"""
+        if self.energy >= 20:
+            if 0 <= power_index < len(self.powers):
+                self.energy -= 20
+                return f"{self.name} uses {self.powers[power_index]}!  (Energy: {self.energy}%)"
+            else:
+                return "Invalid power selection!"
+        else:
+            return "Not enough energy!"
+    
+    def rest(self):
+        """Rest to regain energy"""
+        self.energy = min(100, self.energy + 30)
+        return f"{self.name} rests and gains energy! (Energy: {self.energy}%)"
+    
+    def introduce(self):
+        """Introduce the superhero"""
+        return f"I am {self.name}! {self.catchphrase}"
+    
+    def __str__(self):
+        return f"{self.name} (Strength: {self.strength_level}/10, Powers: {len(self.powers)})"
+
+# Inheritance Layer - Different types of superheroes
+class FlyingSuperhero(Superhero):
+    """Superheroes with flying abilities"""
+    
+    def __init__(self, name, secret_identity, powers, strength_level, catchphrase, max_altitude):
+        super().__init__(name, secret_identity, powers, strength_level, catchphrase)
+        self.max_altitude = max_altitude  # in meters
+        self.flying_speed = strength_level * 50  # km/h
+    
+    def fly(self, altitude):
+        """Fly to a specific altitude"""
+        if altitude <= self.max_altitude:
+            return f"{self.name} flies to {altitude}m at {self.flying_speed}km/h!"
+        else:
+            return f"Cannot fly higher than {self.max_altitude}m!"
+    
+    def aerial_attack(self):
+        """Special aerial attack"""
+        return f"{self.name} performs an aerial dive attack!"
+
+class TechSuperhero(Superhero):
+    """Superheroes with technology-based powers"""
+    
+    def __init__(self, name, secret_identity, powers, strength_level, catchphrase, gadget_count):
+        super().__init__(name, secret_identity, powers, strength_level, catchphrase)
+        self.gadget_count = gadget_count
+        self.gadgets = ["Basic Utility Belt"] + [f"Gadget {i+1}" for i in range(gadget_count - 1)]
+    
+    def use_gadget(self, gadget_name):
+        """Use a specific gadget"""
+        if gadget_name in self.gadgets:
+            return f"{self.name} uses {gadget_name}!"
+        else:
+            return f"Gadget '{gadget_name}' not available! Available: {', '.join(self.gadgets)}"
+    
+    def upgrade_gadget(self):
+        """Upgrade gadgets"""
+        new_gadget = f"Upgraded Gadget {len(self.gadgets) + 1}"
+        self.gadgets.append(new_gadget)
+        return f"{self.name} upgrades equipment! New: {new_gadget} 🛠️"
+
+class MysticalSuperhero(Superhero):
+    """Superheroes with mystical/magical powers"""
+    
+    def __init__(self, name, secret_identity, powers, strength_level, catchphrase, magic_level):
+        super().__init__(name, secret_identity, powers, strength_level, catchphrase)
+        self.magic_level = magic_level
+        self.spells = ["Basic Energy Blast", "Shield", "Teleport"]
+    
+    def cast_spell(self, spell_name):
+        """Cast a magical spell"""
+        if spell_name in self.spells:
+            return f"{self.name} casts {spell_name}! 🔮 Magic energy flows!"
+        else:
+            return f"Spell '{spell_name}' not known! Known spells: {', '.join(self.spells)}"
+    
+    def meditate(self):
+        """Meditate to increase magic power"""
+        self.magic_level += 1
+        return f"{self.name} meditates and gains magical insight! Magic level: {self.magic_level}"
+# Activity 2
+class Animal:
+    """Base class for all animals"""
+    
+    def __init__(self, name, habitat):
+        self.name = name
+        self.habitat = habitat
+    
+    def move(self):
+        """Base move method - to be overridden by subclasses"""
+        return f"{self.name} moves in some way."
+    
+    def speak(self):
+        """Base speak method"""
+        return f"{self.name} makes a sound."
+
+# Polymorphic implementations - each animal moves differently
+class Bird(Animal):
+    def move(self):
+        return f"{self.name} flies through the air!"
+    
+    def speak(self):
+        return f"{self.name} sings: Tweet tweet!"
+
+class Fish(Animal):
+    def move(self):
+        return f"{self.name} swims gracefully in the water!"
+    
+    def speak(self):
+        return f"{self.name} makes bubble sounds: Blub blub!"
+
+class Mammal(Animal):
+    def move(self):
+        return f"{self.name} runs on the ground!"
+    
+    def speak(self):
+        return f"{self.name} makes various mammal sounds!"
+
+class Reptile(Animal):
+    def move(self):
+        return f"{self.name} slithers or crawls!"
+    
+    def speak(self):
+        return f"{self.name} hisses: Sssss!"
+
+# Vehicle polymorphism (as requested)
+class Vehicle:
+    def __init__(self, name, speed):
+        self.name = name
+        self.speed = speed
+    
+    def move(self):
+        return f"{self.name} moves at {self.speed} km/h"
+
+class Car(Vehicle):
+    def move(self):
+        return f"{self.name} is driving on the road!Vroom vroom!"
+
+class Plane(Vehicle):
+    def move(self):
+        return f"{self.name} is flying in the sky! Whoosh!"
+
+class Boat(Vehicle):
+    def move(self):
+        return f"{self.name} is sailing on water!Splash splash!"
+
+class Bicycle(Vehicle):
+    def move(self):
+        return f"{self.name} is being pedaled on the path!Ring ring!"
